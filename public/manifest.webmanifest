@@ -1,0 +1,16 @@
+{
+  "name": "Routify — Daily Routine & Step Tracker",
+  "short_name": "Routify",
+  "description": "Simplify your routine. Track wake-up, daily steps, and habits in one clean dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101522",
+  "theme_color": "#8B7CFF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
