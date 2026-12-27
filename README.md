@@ -1,60 +1,47 @@
 # Routify
 
-**Build better habits. Own your time. Become your best self.**
+A personal routine and habit-tracking application with daily activities, focus timers, wake-up logs, steps, diary notes and weekly reports.
 
-Routify is a Flutter-based daily routine, focus timer, wake-up punctuality, and step-tracking application designed with a clean dark and light theme.
+## Repository implementation
 
----
+- React and TypeScript frontend, built using Vite.
+- Node.js and Express backend with SQLite (`node:sqlite`).
+- Email/password accounts with scrypt password hashing, session cookies and user-scoped vault data.
+- Capacitor bridge and native plugin source for Android/iOS step synchronization.
 
-## Features
-- **Daily Routine & Habit Tracking:** Create, edit, duplicate, check off, and manage daily habits with iOS-style swipe actions and a restorable Trash bin.
-- **Focus Mode:** Stopwatch (`00:00`) and quick-preset countdown timer (`15m`, `25m`, `45m`, `60m`) with daily focus goal tracking.
-- **Wake-Up Punctuality:** Log wake-up times against your personal target and view an 8-hour sleep window guide.
-- **Activity & Steps:** Hardware step sensor integration with explicit Allow/Decline consent, live motion status, distance, and calorie estimates.
-- **Weekly Insights:** 7-day routine completion chart, punctuality summary, and daily time distribution.
-- **Local Notifications:** User-controlled routine reminder alerts on mobile.
-- **On-Device Privacy:** All user data is stored locally on the device and isolated per signed-in account.
+The included tests exercise user-data isolation and shared routine calculations. These are separate from native integration testing.
 
----
+## Run locally
 
-## Running Locally (Flutter)
+Use Node.js 24+ (for the built-in SQLite module) and npm.
 
-### Prerequisites
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (`>= 3.2.0`)
-- Android Studio / Xcode / Chrome
-
-### Install Dependencies
 ```bash
-flutter pub get
+git clone https://github.com/chaitranaik07/Routify.git
+cd Routify
+npm ci
+npm run dev
 ```
 
-### Run in Chrome (Web)
+Open http://localhost:5173. The development API runs on port 3001. The server creates a local SQLite database in `data/` by default; `DB_PATH` and `PORT` can override those settings.
+
+## Checks and build
+
 ```bash
-flutter run -d chrome
+npm test
+npm run build
+npm start
 ```
 
-### Run on a Connected Mobile Device
-```bash
-flutter run
-```
+The web build is generated under `dist/`. Development and build commands refer to the current TypeScript source, not the separate Flutter version mentioned in older documentation.
 
----
+## Mobile integration
 
-## Building Android APK
-```bash
-flutter build apk --release
-```
-The release APK will be generated at:
-```text
-build/app/outputs/flutter-apk/app-release.apk
-```
+See [native setup](CAPACITOR_NATIVE_SETUP.md) for the included Capacitor plugin examples. These require Android Studio or Xcode and platform setup. Check the Capacitor web directory and generated build output before syncing: the current config and Vite build use different paths. A complete mobile release build is not verified here.
 
----
+## Data handling
 
-## Legal
-- [Privacy Policy](PRIVACY_POLICY.md)
-- [Terms & Conditions](TERMS_AND_CONDITIONS.md)
+The current web backend stores account and vault data in a server-side SQLite database. When run locally, that database remains on the local machine. If deployed remotely, the server would hold the data. Review authentication, transport security, hosting and the appropriate privacy policy before exposing this development build publicly.
 
----
+The existing [privacy policy](PRIVACY_POLICY.md) describes an on-device version; it should not be assumed to cover a hosted deployment of this web repository.
 
-Made with ❤️ by **Chaitra Naik**
+**Developer:** [Chaitra Naik](https://github.com/chaitranaik07)
